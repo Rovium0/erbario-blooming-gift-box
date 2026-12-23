@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+- The gift pack is a three.js scene (@react-three/fiber + drei) driven by page scroll, mounted only on the `ssr: false` home route: follow the `3d-game` skill for it. Why: the Canvas cannot render on the server.
+- Box size and product positions come from the pure module `src/lib/gift/packing.ts` (tested in `src/test/packing.test.ts`); the scene only draws its result, and the server recomputes it and the prices from the catalogue. Why: the browser's cart is untrusted input.
+- Orders are written by `src/lib/orders.server.ts` with the admin client into `orders` (no anon access), then mirrored to Google Sheets only when `GOOGLE_SHEETS_API_KEY` and `ORDERS_SHEET_ID` are set. Why: the sheet link is optional and added later.
